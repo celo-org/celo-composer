@@ -70,8 +70,8 @@
             "group": "Smart Contracts",
             "icon": "file",
             "pages": [
-              "integrations/contracts/hardhat",
-              "integrations/contracts/foundry"
+              "integrations/contracts/foundry",
+              "integrations/contracts/hardhat"
             ]
           }
         ]

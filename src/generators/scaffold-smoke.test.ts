@@ -150,6 +150,9 @@ const COMBINATIONS = [
   { name: "smoke-basic-thirdweb", args: ["-t", "basic", "--wallet-provider", "thirdweb"] },
   { name: "smoke-basic-none", args: ["-t", "basic", "--wallet-provider", "none", "-c", "none"] },
   { name: "smoke-foundry", args: ["-t", "basic", "-c", "foundry"] },
+  // Hardhat by name: since #426 a bare `-t basic` scaffolds Foundry, and this
+  // was the only combination that still exercised the Hardhat template.
+  { name: "smoke-hardhat", args: ["-t", "basic", "-c", "hardhat"] },
   { name: "smoke-minipay", args: ["-t", "minipay"] },
   { name: "smoke-farcaster", args: ["-t", "farcaster-miniapp"] },
   { name: "smoke-aichat", args: ["-t", "ai-chat"] },

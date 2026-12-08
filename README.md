@@ -57,7 +57,7 @@ Create a project with specific configurations using flags:
 npx @celo/celo-composer@latest create my-celo-app \
   --template basic \
   --wallet-provider rainbowkit \
-  --contracts hardhat \
+  --contracts foundry \
   --description "My awesome Celo app"
 ```
 
@@ -134,14 +134,14 @@ npx @celo/celo-composer@latest create --wallet-provider rainbowkit
 
 Set up a smart contract development environment:
 
-- **Hardhat** (default): Popular Ethereum development environment
-- **Foundry**: Fast, portable and modular toolkit for Ethereum application development
+- **Foundry** (default): Fast, portable and modular toolkit for Ethereum application development. Needs `forge` on your PATH ([install](https://getfoundry.sh)); the interactive flow offers to install it
+- **Hardhat**: Popular Ethereum development environment, runs on Node alone
 - **None**: Skip smart contract development setup
 
 All available flags can be found in the Command Options table below.
 
 ```bash
-npx @celo/celo-composer@latest create --contracts hardhat
+npx @celo/celo-composer@latest create --contracts foundry
 ```
 
 ## Command Options
@@ -155,7 +155,7 @@ npx @celo/celo-composer@latest create [project-name] [options]
 | `-d, --description <description>` | Project description                                                | Interactive prompt |
 | `-t, --template <type>`           | Template type (`basic`, `farcaster-miniapp`, `minipay`, `ai-chat`, `x402`) | `basic`            |
 | `--wallet-provider <provider>`    | Wallet provider (`rainbowkit`, `thirdweb`, `none`)                 | `rainbowkit`       |
-| `-c, --contracts <framework>`     | Smart contract framework (`hardhat`, `foundry`, `none`)            | `hardhat`          |
+| `-c, --contracts <framework>`     | Smart contract framework (`hardhat`, `foundry`, `none`)            | `foundry`          |
 | `--skip-install`                  | Skip automatic dependency installation                             | `false`            |
 | `-y, --yes`                       | Skip all prompts and use defaults                                  | `false`            |
 

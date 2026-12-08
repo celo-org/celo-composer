@@ -12,7 +12,7 @@ Here's a typical directory layout:
 my-celo-app/
 ├── apps/
 │   ├── web/            # Next.js frontend application
-│   └── contracts/      # Optional: Hardhat or Foundry smart contracts
+│   └── contracts/      # Optional: Foundry or Hardhat smart contracts
 ├── package.json        # Root package.json
 ├── pnpm-workspace.yaml # Defines the workspace
 ├── tsconfig.json       # Base TypeScript config
@@ -25,7 +25,7 @@ The `apps` directory contains the individual applications within your monorepo. 
 
 - **`apps/web`**: This is the main Next.js web application that serves as the user-facing frontend of your dApp.
 
-- **`apps/contracts`** (Optional): If you choose to include the Hardhat framework, it will be set up as a separate application here. It contains your Solidity smart contracts, deployment scripts, and tests.
+- **`apps/contracts`** (Optional): If you choose a contract framework (Foundry by default, or Hardhat), it will be set up as a separate application here. It contains your Solidity smart contracts, deployment scripts, and tests.
 
 ## Tooling
 
