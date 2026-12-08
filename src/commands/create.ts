@@ -91,7 +91,7 @@ export async function createCommand(
               autoTemplateType === "ai-chat" ||
               autoTemplateType === "x402"
                 ? "none"
-                : "hardhat");
+                : "foundry");
             return {
               projectName: projectName || "my-celo-app",
               description:
@@ -163,14 +163,14 @@ export async function createCommand(
               message:
                 "Which smart contract development framework would you like to use?",
               choices: [
-                { name: "Hardhat", value: "hardhat" },
                 { name: "Foundry", value: "foundry" },
+                { name: "Hardhat", value: "hardhat" },
                 {
                   name: "None (Skip smart contract development)",
                   value: "none",
                 },
               ],
-              default: "hardhat",
+              default: "foundry",
               when: (answers: { templateType?: string }): boolean => {
                 const templateType =
                   cliTemplateType || answers.templateType;
@@ -301,7 +301,7 @@ export async function createCommand(
         finalTemplateType === "farcaster-miniapp" ||
         finalTemplateType === "x402"
           ? "none"
-          : "hardhat";
+          : "foundry";
     }
     const shouldInstall = options.skipInstall
       ? false

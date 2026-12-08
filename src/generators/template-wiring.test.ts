@@ -361,3 +361,35 @@ describe("hardhat contracts read their .env", () => {
     expect(env).not.toContain("CELO_RPC_URL");
   });
 });
+
+describe("the default contract framework is Foundry (#426)", () => {
+  const roots: string[] = [];
+  const keep = (g: Generated): Generated => {
+    roots.push(path.dirname(g.projectPath));
+    return g;
+  };
+
+  afterAll(() => {
+    for (const root of roots) fs.removeSync(root);
+  });
+
+  // -y with no -c: what a user who accepts every default gets.
+  it("a basic project with no -c gets Foundry, not Hardhat", () => {
+    const { projectPath } = keep(generateWith("basic", "default-contracts"));
+    expect(fs.existsSync(path.join(projectPath, "apps/contracts/foundry.toml"))).toBe(true);
+    expect(fs.existsSync(path.join(projectPath, "apps/contracts/hardhat.config.ts"))).toBe(false);
+  });
+
+  // Control: the default moved, the explicit choice did not.
+  it("-c hardhat still gets Hardhat", () => {
+    const { projectPath } = keep(generateWith("basic", "explicit-hardhat", ["-c", "hardhat"]));
+    expect(fs.existsSync(path.join(projectPath, "apps/contracts/hardhat.config.ts"))).toBe(true);
+    expect(fs.existsSync(path.join(projectPath, "apps/contracts/foundry.toml"))).toBe(false);
+  });
+
+  // The templates that default to no contracts are unchanged.
+  it("x402 with no -c still gets no contracts package", () => {
+    const { projectPath } = keep(generateWith("x402", "x402-default-contracts"));
+    expect(fs.existsSync(path.join(projectPath, "apps/contracts"))).toBe(false);
+  });
+});
