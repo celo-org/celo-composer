@@ -184,6 +184,10 @@ pnpm dev      # Start development server
 
 Your project is automatically initialized with Git and includes an initial commit.
 
+A project created with `--skip-install` has no lockfile yet, so its dependencies are unpinned until the first `pnpm install` writes `pnpm-lock.yaml`. Commit that file to keep the resolution.
+
+Generated projects are managed with pnpm. Running `npm install` instead resolves every dependency fresh and writes no `package-lock.json`, so use pnpm to keep the committed resolution.
+
 ## Tech Stack
 
 **Generated Projects Include:**
