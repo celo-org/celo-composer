@@ -337,3 +337,16 @@ describe("components the templates import are actually written", () => {
     });
   }
 });
+
+describe("--skip-install says the project is not pinned yet (#463)", () => {
+  it("prints the lockfile hint and commits no lockfile", () => {
+    const name = "skip-install-hint";
+    const out = execFileSync("node", [CLI, "create", name, "-t", "basic", "--skip-install", "-y"], {
+      cwd: workdir,
+      stdio: "pipe",
+      encoding: "utf8",
+    });
+    expect(out).toContain("Dependencies are not pinned yet");
+    expect(existsSync(join(workdir, name, "pnpm-lock.yaml"))).toBe(false);
+  });
+});

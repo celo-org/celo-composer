@@ -486,6 +486,15 @@ export async function createCommand(
           "\nYour project has been initialized with Git and an initial commit has been created."
         )
       );
+      if (!shouldInstall) {
+        // With --skip-install nothing resolved the dependency tree, so the
+        // initial commit has no lockfile. Said here, where it matters (#463).
+        console.log(
+          chalk.gray(
+            "Dependencies are not pinned yet. The first `pnpm install` writes pnpm-lock.yaml; commit it to keep that resolution."
+          )
+        );
+      }
       console.log(chalk.gray("Happy coding! 🚀\n"));
     } catch (error) {
       spinner.fail("Failed to generate project");
