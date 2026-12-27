@@ -67,7 +67,7 @@ forge script script/Counter.s.sol:CounterScript \
   --broadcast
 ```
 
-`Counter.s.sol` calls `vm.startBroadcast()` with no arguments, so the key comes from the command line rather than from the script — which is why `--private-key` is needed even with `PRIVATE_KEY` in the environment.
+`Counter.s.sol` reads `PRIVATE_KEY` (0x-prefixed hex) from `apps/contracts/.env` via `vm.envOr("PRIVATE_KEY", string(""))` and passes it to `vm.startBroadcast(deployerPrivateKey)`, so `pnpm contracts:deploy:celo-sepolia` and `pnpm contracts:deploy:celo` work once `.env` is filled in. When `PRIVATE_KEY` is empty or unset, it falls back to bare `vm.startBroadcast()` so `--private-key` and `--account` continue to work.
 
 For an account holding real funds, use a keystore instead of a raw key:
 

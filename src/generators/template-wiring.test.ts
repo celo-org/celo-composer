@@ -361,3 +361,37 @@ describe("hardhat contracts read their .env", () => {
     expect(env).not.toContain("CELO_RPC_URL");
   });
 });
+
+/**
+ * #460. In a Foundry scaffold, `pnpm contracts:deploy:*` runs `forge script`
+ * without `--private-key` and Counter.s.sol called bare `vm.startBroadcast()`,
+ * so no key reached forge even when apps/contracts/.env had PRIVATE_KEY set.
+ */
+describe("foundry contracts read PRIVATE_KEY from .env", () => {
+  let projectPath: string;
+
+  beforeAll(() => {
+    projectPath = generateWith("basic", "foundry-env-fixture", ["-c", "foundry"]).projectPath;
+  });
+
+  afterAll(() => {
+    fs.removeSync(path.dirname(projectPath));
+  });
+
+  it("reads PRIVATE_KEY via vm.envOr and preserves the bare startBroadcast fallback", () => {
+    const script = fs.readFileSync(
+      path.join(projectPath, "apps/contracts/script/Counter.s.sol"),
+      "utf8"
+    );
+    expect(script).toContain('string memory rawPrivateKey = vm.envOr("PRIVATE_KEY", string(""));');
+    expect(script).toContain("if (bytes(rawPrivateKey).length != 0)");
+    expect(script).toContain("uint256 deployerPrivateKey = vm.parseUint(rawPrivateKey);");
+    expect(script).toContain("vm.startBroadcast(deployerPrivateKey);");
+    expect(script).toMatch(/else\s*\{\s*vm\.startBroadcast\(\);\s*\}/);
+  });
+
+  it("ships PRIVATE_KEY empty in .env.example", () => {
+    const env = fs.readFileSync(path.join(projectPath, "apps/contracts/.env.example"), "utf8");
+    expect(env).toMatch(/^PRIVATE_KEY=$/m);
+  });
+});

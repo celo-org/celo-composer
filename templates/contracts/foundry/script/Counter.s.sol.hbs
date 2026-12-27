@@ -10,7 +10,13 @@ contract CounterScript is Script {
     function setUp() public {}
 
     function run() public {
-        vm.startBroadcast();
+        string memory rawPrivateKey = vm.envOr("PRIVATE_KEY", string(""));
+        if (bytes(rawPrivateKey).length != 0) {
+            uint256 deployerPrivateKey = vm.parseUint(rawPrivateKey);
+            vm.startBroadcast(deployerPrivateKey);
+        } else {
+            vm.startBroadcast();
+        }
 
         counter = new Counter();
 
