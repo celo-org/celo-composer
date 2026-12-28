@@ -68,7 +68,7 @@ The tables below list every variable the template files declare, and the file th
 
 | Variable | Read by | Notes |
 |---|---|---|
-| `PRIVATE_KEY` | your shell, passed as `--private-key $PRIVATE_KEY` | The deploy script calls `vm.startBroadcast()` without reading this variable, so it only takes effect when you pass it on the command line. See [Deploying Smart Contracts](/development/deployment#deploying-smart-contracts). |
+| `PRIVATE_KEY` | `script/Counter.s.sol` via `vm.envOr("PRIVATE_KEY", string(""))` | Optional 0x-prefixed hex deployer key read automatically by `pnpm contracts:deploy:celo-sepolia` and `pnpm contracts:deploy:celo`. Leave empty when deploying with `forge script --account` or `--private-key`. See [Deploying Smart Contracts](/development/deployment#deploying-smart-contracts). |
 | `ETHERSCAN_API_KEY` | `forge verify-contract` | Optional. An [Etherscan](https://etherscan.io/) V2 key. |
 
 The file also carries `CELO_RPC_URL` and `CELO_SEPOLIA_RPC_URL` as comments. Uncommenting them changes nothing, because `foundry.toml` names both endpoints directly. To use another provider, pass its URL to `--rpc-url`.

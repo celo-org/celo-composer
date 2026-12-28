@@ -47,7 +47,9 @@ Or directly in this directory with `forge build`, `forge test`, `forge script ..
 
 ## Deploying
 
-The deploy scripts pass `--broadcast` and expect a key. The most direct form:
+`pnpm contracts:deploy:celo-sepolia` and `pnpm contracts:deploy:celo` pass
+`--broadcast` and `script/Counter.s.sol` reads `PRIVATE_KEY` (0x-prefixed hex)
+from `.env` automatically. You can also pass it explicitly on the command line:
 
 ```bash
 source .env
@@ -57,7 +59,8 @@ forge script script/Counter.s.sol:CounterScript \
   --broadcast
 ```
 
-For anything holding real funds, prefer a keystore over a raw key in the environment:
+For anything holding real funds, leave `PRIVATE_KEY` empty and use a keystore
+instead of a raw key in the environment:
 
 ```bash
 cast wallet import deployer --interactive

@@ -81,7 +81,14 @@ Ignition prints the deployed address and keeps a record of it under `apps/contra
 
 ### Foundry
 
-The root `pnpm contracts:deploy:*` scripts do not pass a key to `forge script`, so they stop with `Error: You seem to be using Foundry's default sender` ([#460](https://github.com/celo-org/celo-composer/issues/460)). Run the script from `apps/contracts` and pass the key yourself:
+`script/Counter.s.sol` reads `PRIVATE_KEY` (0x-prefixed hex) from `apps/contracts/.env` via `vm.envOr("PRIVATE_KEY", string(""))` and passes it to `vm.startBroadcast(deployerPrivateKey)`, so the root scripts work once `.env` is filled in:
+
+```bash
+pnpm contracts:deploy:celo-sepolia   # Celo Sepolia
+pnpm contracts:deploy:celo           # Celo Mainnet
+```
+
+You can also leave `PRIVATE_KEY` empty and run `forge script` directly from `apps/contracts`:
 
 ```bash
 cd apps/contracts
@@ -92,7 +99,7 @@ forge script script/Counter.s.sol:CounterScript \
   --broadcast
 ```
 
-Use `--rpc-url celo` for mainnet. For a key that guards real funds, import it into an encrypted keystore with `cast wallet import deployer --interactive` and pass `--account deployer` instead of `--private-key`.
+Use `--rpc-url celo` for mainnet. For a key that guards real funds, leave `PRIVATE_KEY` empty, import it into an encrypted keystore with `cast wallet import deployer --interactive`, and pass `--account deployer` instead of `--private-key`.
 
 ### Using the deployed address
 
